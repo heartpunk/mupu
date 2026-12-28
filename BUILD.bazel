@@ -1,0 +1,165 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+alias(
+    name = "mupu",
+    actual = ":Problem",
+)
+
+lean_module(
+    name = "Domains",
+    package_name = "mupu",
+    src = "Domains.lean",
+    module_name = "Domains",
+    transitive_imports = True,
+    worker = True,
+)
+
+lean_module(
+    name = "Equanimity",
+    package_name = "mupu",
+    src = "Equanimity.lean",
+    module_name = "Equanimity",
+    deps = ["@ayxg//Ayxg/QfAbv:Env"],
+    transitive_imports = True,
+    worker = True,
+)
+
+lean_module(
+    name = "Ports",
+    package_name = "mupu",
+    src = "Ports.lean",
+    module_name = "Ports",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":Domains",
+        ":Equanimity",
+    ],
+)
+
+lean_module(
+    name = "InstructionCycle",
+    package_name = "mupu",
+    src = "InstructionCycle.lean",
+    module_name = "InstructionCycle",
+    transitive_imports = True,
+    worker = True,
+    deps = [":Ports"],
+)
+
+lean_module(
+    name = "Regions",
+    package_name = "mupu",
+    src = "Regions.lean",
+    module_name = "Regions",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":InstructionCycle",
+        ":Ports",
+    ],
+)
+
+lean_module(
+    name = "StageExecution",
+    package_name = "mupu",
+    src = "StageExecution.lean",
+    options = {"weak.linter.concreteInstances": False},
+    external = True,
+    module_name = "StageExecution",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":Ports",
+        ":Regions",
+        "@ayxg//Ayxg/LTS/QfAbv:SymbolicStep",
+        "@utem//:FirstFutamura",
+        "@wruh//Wruh:FreshExtraction",
+    ],
+)
+
+lean_module(
+    name = "FetchDecodeStep",
+    package_name = "mupu",
+    src = "FetchDecodeStep.lean",
+    options = {"weak.linter.concreteInstances": False},
+    external = True,
+    module_name = "FetchDecodeStep",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":InstructionCycle",
+        ":StageExecution",
+        "@ayxg//Ayxg/LTS/QfAbv:SymbolicStep",
+        "@utem//:FirstFutamura",
+    ],
+)
+
+lean_module(
+    name = "LayerOneSketch",
+    package_name = "mupu",
+    src = "LayerOneSketch.lean",
+    options = {"weak.linter.concreteInstances": False},
+    external = True,
+    module_name = "LayerOneSketch",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":FetchDecodeStep",
+        "@utem//Reference:NativeCar",
+        "@ayxg//Ayxg/LTS/QfAbv:Region",
+        "@fsoa//:Fsoa.Compiler",
+        "@ayxg//Ayxg/LTS/QfAbv:SymbolicStep",
+        "@wruh//Wruh:FreshExtraction",
+    ],
+)
+
+lean_module(
+    name = "Problem",
+    package_name = "mupu",
+    src = "Problem.lean",
+    options = {"weak.linter.concreteInstances": False},
+    external = True,
+    module_name = "Problem",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":LayerOneSketch",
+        "@fsoa//:Fsoa.Compiler",
+        "@utem//:FirstFutamura",
+        "@wruh//Wruh:FreshExtraction",
+    ],
+)
+
+lean_module(
+    name = "BootstrapSketch",
+    package_name = "mupu",
+    src = "BootstrapSketch.lean",
+    options = {"weak.linter.concreteInstances": False},
+    external = True,
+    module_name = "BootstrapSketch",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":Problem",
+        ":Recognition",
+        "@fsoa//:Fsoa.Compiler",
+    ],
+)
+
+lean_module(
+    name = "Recognition",
+    package_name = "mupu",
+    src = "Recognition.lean",
+    options = {"weak.linter.concreteInstances": False},
+    external = True,
+    module_name = "Recognition",
+    transitive_imports = True,
+    worker = True,
+    deps = [
+        ":InstructionCycle",
+        "@ayxg//Ayxg/QfAbv:Eval",
+    ],
+)
