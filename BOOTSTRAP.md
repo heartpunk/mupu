@@ -137,8 +137,9 @@ Its first-exit query uses the real model without filtering execution by the sele
 For native WRUH archives, NativeTarget pins the CAR root and names payload
 CIDs. Each selection covers either a whole shard or explicit (site, outcome)
 pairs within it. NativeTarget.fold checks the root in both passes through the
-archive and decodes selected shards. SailSelection.lean exercises this on
-sail.car. A native selection never selects any residual edge implicitly.
+archive and decodes selected shards. The standalone SailSelection.lean
+example takes the path to an external sail.car archive as its only argument.
+A native selection never selects any residual edge implicitly.
 
 Problem.Loaded records a monitored Load exit. Problem.firstStep queries a real
 path from that exit to the linked Step entry. Neither implies successful loading.
@@ -161,12 +162,16 @@ and preserve effects and provenance. How to present the resulting behavior
 to WRUH remains open. The second extraction and its FSOA correctness and
 source-chunk provenance proofs remain unimplemented.
 
+### Historical references
+
+The revisions and line numbers below refer to the original development
+archives. They may be unavailable in the imported repositories.
+
 * wruh f278562 Wruh/FreshExtraction.lean:18–85, Adapter, extract, SymexLaws.
 * utem e3fb7e8 FirstFutamura.lean:46–59,114–118,202–216, ProjectionSpec,
   Residual, FirstProjector and projected_reference_bisimilar.
 * fsoa 9fb372f Fsoa/Compiler.lean:38–58,224,328–351,415–427. BuiltProgram
-  requires correctness and construction provenance. Program is a list of
-  symbolic labels. Retain the tagged AYXG model as well.
+  requires correctness and construction provenance.
 * ayxg 91478b0 Ayxg/LTS/QfAbv/SymbolicStep.lean, equanimity 812ae3a README.
 * Original design discussion
   and equanimity 84e5921402468a0fda2e34fc363af1e98509ef9b
@@ -186,10 +191,11 @@ new requirements. Review the types together before replacing the challenge.
 
 ## Reading the December type sketch
 
-The separate Bazel target //:BootstrapSketch extends //:mupu. See dc45a01 for
-comparison. The first diagram above gives the intended architecture. Below,
-solid arrows are the definitions in BootstrapSketch.lean. Dotted arrows
-are obligations, including links that still need an implementation.
+The separate Bazel target `//:BootstrapSketch` extends `//:mupu`. The
+comparison revision dc45a01 belongs to the original MUPU archive. The first
+diagram above gives the intended architecture. Below, solid arrows connect
+definitions in Problem.lean and BootstrapSketch.lean. Dotted arrows mark
+obligations, including links that still need an implementation.
 
 ```mermaid
 flowchart TD
@@ -211,9 +217,10 @@ flowchart TD
   labels -.-> proof
 ```
 
-The sketch checks source label lists in order. This is a sufficient syntactic
-check on those lists. It does not identify distinct occurrences with the
-same label, derive the mapping from GDB or prove FSOA correspondence.
+FSOA's `Program` pairs each target symbolic label with a list of source
+chunks. MUPU's `Problem.originalLabels` checks the source labels in order.
+This check does not identify distinct occurrences with the same label,
+derive the mapping from GDB or prove FSOA correspondence.
 Only the original tagged models carry all the occurrence information.
 The first-exit proofs do not establish agreement between distinct host
 representatives or completeness of the annotated entries.
