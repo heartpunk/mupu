@@ -9,6 +9,8 @@ bazel_dep(name = "wruh", version = "0.1.0")
 bazel_dep(name = "ifrl", version = "0.1.0")
 bazel_dep(name = "utem", version = "0.1.0")
 
+bazel_dep(name = "myvu", version = "0.1.0")
+
 # Root-only resolution of the local dependency closure.
 local_path_override(
     module_name = "ifrl",
@@ -34,3 +36,6 @@ local_path_override(
     module_name = "fsoa",
     path = "../fsoa",
 )
+
+local_path_override(module_name = "myvu", path = "../myvu")
+local_path_override(module_name = "oqqo", path = "../oqqo")

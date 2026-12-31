@@ -3,17 +3,17 @@
     "ayxg": {
       "flake": false,
       "locked": {
-        "lastModified": 1796348535,
-        "narHash": "sha256-FYIaEdyny/VsTVE7+eKum3RDtW3O0VrNNXiWs5q1hak=",
+        "lastModified": 1798746666,
+        "narHash": "sha256-FbaoTS+Q+EoIlm+YnauysDzoY1oDqtJG9dS0TiQBios=",
         "owner": "heartpunk",
         "repo": "ayxg",
-        "rev": "c03dd2131f33d550095a13de626ec5b3369d9efa",
+        "rev": "ba92bb3094390fce6b3d361d86d98f955d377463",
         "type": "github"
       },
       "original": {
         "owner": "heartpunk",
         "repo": "ayxg",
-        "rev": "c03dd2131f33d550095a13de626ec5b3369d9efa",
+        "rev": "ba92bb3094390fce6b3d361d86d98f955d377463",
         "type": "github"
       }
     },
@@ -72,17 +72,17 @@
     "fsoa": {
       "flake": false,
       "locked": {
-        "lastModified": 1798502024,
-        "narHash": "sha256-YozrdNFPd7ATQZZsfb05DIj+wnRegVLbLgzLH789mV8=",
+        "lastModified": 1798746726,
+        "narHash": "sha256-4wd/RtEqLMBht1zabTTvBFsIObVUpEkyb+t/NusPbjs=",
         "owner": "heartpunk",
         "repo": "fsoa",
-        "rev": "0d2d3982bb2c07f4bcabc6c4635c8da91c7f6061",
+        "rev": "94d999ec42b2f0133ad279c82f560482fde6c022",
         "type": "github"
       },
       "original": {
         "owner": "heartpunk",
         "repo": "fsoa",
-        "rev": "0d2d3982bb2c07f4bcabc6c4635c8da91c7f6061",
+        "rev": "94d999ec42b2f0133ad279c82f560482fde6c022",
         "type": "github"
       }
     },
@@ -132,6 +132,23 @@
         "type": "github"
       }
     },
+    "myvu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798746706,
+        "narHash": "sha256-6P4ctUoD6e249o3ulZ6js3ipQhzCNIIU6Tu/UjVFHF0=",
+        "owner": "heartpunk",
+        "repo": "myvu",
+        "rev": "6145b82cd009a84730c90711bec9fe1c64acc86a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heartpunk",
+        "repo": "myvu",
+        "rev": "6145b82cd009a84730c90711bec9fe1c64acc86a",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795304893,
@@ -163,11 +180,30 @@
         "type": "github"
       }
     },
+    "oqqo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798746704,
+        "narHash": "sha256-CTaAREBviYcEt/s/g3yZwk3qaS4mc/vmxv4RNuKmt1c=",
+        "owner": "heartpunk",
+        "repo": "oqqo",
+        "rev": "ad6be06a3e4da6b3a0572b1d384f206509dd5fde",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heartpunk",
+        "repo": "oqqo",
+        "rev": "ad6be06a3e4da6b3a0572b1d384f206509dd5fde",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "ayxg": "ayxg",
         "fsoa": "fsoa",
         "ifrl": "ifrl",
+        "myvu": "myvu",
+        "oqqo": "oqqo",
         "utem": "utem",
         "wruh": "wruh"
       }
@@ -197,34 +233,34 @@
     "utem": {
       "flake": false,
       "locked": {
-        "lastModified": 1796348896,
-        "narHash": "sha256-5xG4T9FirHQX9JkKm9KMHgWE7exHVnp9wE2bhjFOUbA=",
+        "lastModified": 1798746966,
+        "narHash": "sha256-k7izTD/feObchYTEw3cqXjguwhaRtdqnrHQ75lYPpHk=",
         "owner": "heartpunk",
         "repo": "utem",
-        "rev": "406ecca4b01c2ec95ba3df93e6c92f7ea3631878",
+        "rev": "c58bf72375db2f0cf52fd2f0460fb611e1627a1d",
         "type": "github"
       },
       "original": {
         "owner": "heartpunk",
         "repo": "utem",
-        "rev": "406ecca4b01c2ec95ba3df93e6c92f7ea3631878",
+        "rev": "c58bf72375db2f0cf52fd2f0460fb611e1627a1d",
         "type": "github"
       }
     },
     "wruh": {
       "flake": false,
       "locked": {
-        "lastModified": 1796276900,
-        "narHash": "sha256-O3VFlvB7gARsgiJ260ferYlRfuHYYwUa7OSH7zq7YRo=",
+        "lastModified": 1798580981,
+        "narHash": "sha256-2vZzeFQBLcI6N1HN0ky5vu+rvqMNY27lYwQZiyirVn4=",
         "owner": "heartpunk",
         "repo": "wruh",
-        "rev": "11affea49fceb8de5ce2fc24a783d6d84e33800f",
+        "rev": "9b61bbebe4b23b5cf64b02471c12f92523b988a8",
         "type": "github"
       },
       "original": {
         "owner": "heartpunk",
         "repo": "wruh",
-        "rev": "11affea49fceb8de5ce2fc24a783d6d84e33800f",
+        "rev": "9b61bbebe4b23b5cf64b02471c12f92523b988a8",
         "type": "github"
       }
     }
