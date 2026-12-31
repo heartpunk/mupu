@@ -8,8 +8,8 @@
     myvu = { url = "github:heartpunk/myvu/6145b82cd009a84730c90711bec9fe1c64acc86a"; flake = false; };
     oqqo = { url = "github:heartpunk/oqqo/ad6be06a3e4da6b3a0572b1d384f206509dd5fde"; flake = false; };
     # UTEM main lacks MODULE.bazel. Use its public source-owned Bazel graph.
-    utem = { url = "github:heartpunk/utem/a523f36f1d78ed5839ca2fd625e8b752096d20ae"; flake = false; };
-    wruh = { url = "github:heartpunk/wruh/11affea49fceb8de5ce2fc24a783d6d84e33800f"; flake = false; };
+    utem = { url = "github:heartpunk/utem/c58bf72375db2f0cf52fd2f0460fb611e1627a1d"; flake = false; };
+    wruh = { url = "github:heartpunk/wruh/9b61bbebe4b23b5cf64b02471c12f92523b988a8"; flake = false; };
   };
 
   outputs = { ifrl, ayxg, fsoa, myvu, oqqo, utem, wruh, ... }:
