@@ -7,12 +7,14 @@ modules=(
   "--override_module=ifrl=${MUPU_IFRL:?run inside nix develop}"
   "--override_module=ayxg=${MUPU_AYXG:?run inside nix develop}"
   "--override_module=fsoa=${MUPU_FSOA:?run inside nix develop}"
+  "--override_module=myvu=${MUPU_MYVU:?run inside nix develop}"
+  "--override_module=oqqo=${MUPU_OQQO:?run inside nix develop}"
   "--override_module=utem=${MUPU_UTEM:?run inside nix develop}"
   "--override_module=wruh=${MUPU_WRUH:?run inside nix develop}"
 )
 
 # StageExecution needs AYXG symbolicFirstExits. LayerOneSketch also needs
-# UTEM Reference.NativeCar. Neither API is in the public Bazel inputs yet.
+# UTEM Reference.NativeCar. The flake pins both review revisions.
 case "${1:-public}" in
   public)
     echo 'Checking the public MUPU graph through Recognition and Regions'
