@@ -3,10 +3,10 @@
 
   inputs = {
     ifrl.url = "github:heartpunk/ifrl/e976728d8d315092bd9ada34cb7f0c70639ba284";
-    ayxg = { url = "github:heartpunk/ayxg/7ccb93217f972c4c59b5929ded85b0312d9e4d87"; flake = false; };
-    fsoa = { url = "github:heartpunk/fsoa/5621e2b44d4a7611c4daf62e0dfbc0cc59bcd1e0"; flake = false; };
-    myvu = { url = "github:heartpunk/myvu/2b1e0301c427e94eeab28f370aa19cfd45cbf51c"; flake = false; };
-    oqqo = { url = "github:heartpunk/oqqo/f9018cce616790cb4fc36c3e7f76880cfb3b4c35"; flake = false; };
+    ayxg = { url = "github:heartpunk/ayxg/ba92bb3094390fce6b3d361d86d98f955d377463"; flake = false; };
+    fsoa = { url = "github:heartpunk/fsoa/94d999ec42b2f0133ad279c82f560482fde6c022"; flake = false; };
+    myvu = { url = "github:heartpunk/myvu/6145b82cd009a84730c90711bec9fe1c64acc86a"; flake = false; };
+    oqqo = { url = "github:heartpunk/oqqo/ad6be06a3e4da6b3a0572b1d384f206509dd5fde"; flake = false; };
     # UTEM main lacks MODULE.bazel. Use its public source-owned Bazel graph.
     utem = { url = "github:heartpunk/utem/a523f36f1d78ed5839ca2fd625e8b752096d20ae"; flake = false; };
     wruh = { url = "github:heartpunk/wruh/11affea49fceb8de5ce2fc24a783d6d84e33800f"; flake = false; };
