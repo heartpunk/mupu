@@ -4,6 +4,7 @@ public import Lean.Data.Json.Parser
 public import FetchDecodeStep
 public import Reference.NativeCar
 public import Fsoa.Compiler
+public import Myvu.Observation
 public import Ayxg.LTS.QfAbv.Region
 public import Ayxg.LTS.QfAbv.SymbolicStep
 public import Wruh.FreshExtraction
@@ -25,51 +26,9 @@ abbrev History (Raw Label : Type) := List (Raw × Label × Raw)
 
 variable {Raw Label : Type}
 
-/-- The observation has only the FSOA monitor. Its two readings are AYXG environments. -/
-structure Observation (C : Type) (Γ I O : Ctx) {H : Ctx}
-    (original : Fsoa.SymbolicView Γ H) where
-  monitor : Fsoa.Compiler.Monitor C H I O
-
+export Myvu (Observation)
 namespace Observation
-variable {C : Type} {Γ I O : Ctx} [FPInterpretation]
-variable {H : Ctx} {original : Fsoa.SymbolicView Γ H} (o : Observation C Γ I O original)
-
-def host (original : Fsoa.SymbolicView Γ H) (s : Config C Γ) : Env H := Subst.eval original s.env
-
-def guestEnter (input : Env I) (s : Config C Γ) : Prop :=
-  o.monitor.entry.Holds ⟨s.control, host original s⟩ ∧
-  Subst.eval o.monitor.input (host original s) = input
-
-def read (start s : Config C Γ) : Env O :=
-  (o.monitor.readPacket (host original start) (host original s)).2
-
-def stop (start : Config C Γ) (first : Bool) (s : Config C Γ) : Prop :=
-  o.monitor.matchedExit (host original start) first ⟨s.control, host original s⟩
-
-end Observation
-
-namespace Observation
-variable {Γ I O : Ctx} [FPInterpretation]
-variable {H : Ctx} {original : Fsoa.SymbolicView Γ H} (o : Observation Unit Γ I O original)
-
-def stopExpr (first : Bool) (now : StateUpdate Γ Γ) : Expr Γ .bool :=
-  Fsoa.SymbolicView.bind
-    (fun v => (original v).subst now.toSubst)
-    (fun v => (o.monitor.capture v).subst original)
-    ((o.monitor.exit first).formulaAt ())
-
-theorem stopExpr_iff (v : Env Γ) (first : Bool) (now : StateUpdate Γ Γ) :
-    Eval.evalBool v (o.stopExpr first now) = true ↔
-      o.stop ⟨(), v⟩ first ⟨(), now.eval v⟩ := by
-  have compose {U V W : Ctx} (a : Fsoa.SymbolicView U V) (b : Fsoa.SymbolicView V W) (x : Env U) :
-      Subst.eval (fun i => (b i).subst a) x = Subst.eval b (Subst.eval a x) := by
-    apply Fsoa.SymbolicView.env_ext
-    intro d i
-    rw [Subst.eval_lookup, Subst.eval_lookup, Expr.eval_subst]
-  unfold stopExpr
-  rw [Fsoa.SymbolicView.eval_bind, compose, compose, ← StateUpdate.eval_eq_subst_eval]
-  rfl
-
+export Myvu.Observation (host guestEnter read stop stopExpr stopExpr_iff)
 end Observation
 
 inductive Segment (step : Raw → Label → Raw → Prop) (stop : Bool → Raw → Prop) :

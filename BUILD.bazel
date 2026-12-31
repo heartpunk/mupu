@@ -109,6 +109,7 @@ lean_module(
     worker = True,
     deps = [
         ":FetchDecodeStep",
+        "@myvu//:Myvu.Observation",
         "@utem//Reference:NativeCar",
         "@ayxg//Ayxg/LTS/QfAbv:Region",
         "@fsoa//:Fsoa.Compiler",
